@@ -1,7 +1,17 @@
 import { useState, type FormEvent } from 'react'
 import { whatsappUrl } from '../data/config'
 
-const services = ['Wedding Photography', 'Pre-Wedding Photography', 'Event Photography', 'Birthday Photography', 'Portrait Photography', 'Fashion Photography', 'Product Photography', 'Maternity Photography', 'Cinematography', 'Instant Reels', 'Mobile Photography']
+const services = [
+  'Wedding Photography',
+  'Pre-Wedding Photography',
+  'Birthday Photography',
+  'Car & Bike Delivery Photography',
+  'House Warming Photography',
+  'Festivals & Events Photography',
+  'Political Campaign Photography',
+  'Custom Shoots',
+  'Photo & Video Editing Also Available',
+]
 
 export function BookingForm() {
   const [error, setError] = useState('')

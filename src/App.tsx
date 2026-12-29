@@ -2,28 +2,26 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import type { ReactNode } from 'react'
 import {
-  ArrowDown, ArrowRight, Camera, Clapperboard, Mail,
-  MapPin, MessageCircle, Play,
+  ArrowDown, ArrowRight, Bike, Cake, CalendarDays, Camera, Clapperboard,
+  Heart, Home, Landmark, Mail, MapPin, MessageCircle, PenTool, Play,
+  Sparkles,
 } from 'lucide-react'
 import { Navbar } from './components/Navbar'
-import { Gallery } from './components/Gallery'
 import { BookingForm } from './components/BookingForm'
 import { business, profilePhoto, whatsappUrl } from './data/config'
 import { instagramPosts } from './data/instagram'
 import './App.css'
 
 const services = [
-  ['Wedding Photography', 'Elegant wedding coverage shaped around real emotion, atmosphere and meaningful detail.'],
-  ['Pre-Wedding Photography', 'Personal couple stories created around your chemistry, location and visual mood.'],
-  ['Event Photography', 'Thoughtful coverage of celebrations, atmosphere and important interactions.'],
-  ['Birthday Photography', 'Joyful birthday memories captured with natural expressions and vibrant storytelling.'],
-  ['Portrait Photography', 'Calm, character-led portrait sessions with careful attention to light and expression.'],
-  ['Fashion Photography', 'Editorial visual stories built around movement, styling and creative direction.'],
-  ['Product Photography', 'Clean, detailed imagery designed to communicate form, texture and visual appeal.'],
-  ['Maternity Photography', 'Gentle, graceful portraits celebrating connection and anticipation.'],
-  ['Cinematography', 'Cinematic moving stories with purposeful pacing, composition and emotional rhythm.'],
-  ['Instant Reels', 'Fast, engaging short-form visual stories designed for modern social platforms.'],
-  ['Mobile Photography', 'Creative mobile-first imagery made with spontaneity and accessible storytelling.'],
+  { name: 'Wedding Photography', description: 'Elegant wedding coverage shaped around real emotion, atmosphere and meaningful detail.', icon: Camera },
+  { name: 'Pre-Wedding Photography', description: 'Personal couple stories created around your chemistry, location and visual mood.', icon: Heart },
+  { name: 'Birthday Photography', description: 'Joyful birthday memories captured with natural expressions and vibrant storytelling.', icon: Cake },
+  { name: 'Car & Bike Delivery Photography', description: 'Premium delivery moments documented with polished detail, energy and celebration.', icon: Bike },
+  { name: 'House Warming Photography', description: 'Warm, thoughtful coverage of your new home and the people who make it special.', icon: Home },
+  { name: 'Festivals & Events Photography', description: 'Vibrant coverage of celebrations, traditions, atmosphere and important interactions.', icon: CalendarDays },
+  { name: 'Political Campaign Photography', description: 'Purposeful campaign imagery for public appearances, events and community connections.', icon: Landmark },
+  { name: 'Custom Shoots', description: 'A tailored photography session planned around your idea, location, mood and creative direction.', icon: Sparkles },
+  { name: 'Photo & Video Editing Also Available', description: 'Professional editing support for polished photographs and video stories.', icon: PenTool },
 ] as const
 
 const why = [
@@ -110,32 +108,6 @@ function App() {
           </Reveal>
         </section>
 
-        <section id="portfolio" className="section portfolio-section">
-          <Reveal>
-            <Eyebrow>PHOTOGRAPHY PORTFOLIO</Eyebrow>
-            <h2>STORIES, <em>FRAMES</em> & FEELINGS.</h2>
-            <p className="section-intro">Original photographs will appear here when supplied. The gallery is ready for wedding, pre-wedding, event, birthday, portrait, fashion, product, maternity and creative work.</p>
-          </Reveal>
-          <Gallery />
-        </section>
-
-        <section className="section cinema-section">
-          <Reveal>
-            <Eyebrow>CINEMATOGRAPHY & INSTANT REELS</Eyebrow>
-            <h2>MORE THAN PHOTOGRAPHY.<br /><em>IT'S STORYTELLING.</em></h2>
-          </Reveal>
-          <div className="cinema-grid">
-            {['Cinematic Videos', 'Wedding Highlights', 'Short-Form Reels', 'Event Highlights', 'Creative Mobile Videos'].map((title, index) => (
-              <Reveal className={`cinema-empty cinema-empty-${index + 1}`} key={title}>
-                <span className="cinema-play"><Play fill="currentColor" /></span>
-                <small>ORIGINAL VIDEO AREA</small>
-                <strong>{title}</strong>
-                <p>Video preview available when original footage is supplied.</p>
-              </Reveal>
-            ))}
-          </div>
-        </section>
-
         <section id="services" className="section services-section">
           <Reveal>
             <Eyebrow>PHOTOGRAPHY SERVICES</Eyebrow>
@@ -143,9 +115,10 @@ function App() {
             <p className="section-intro">Professional visual services for personal moments, celebrations and brands. No invented prices or packages.</p>
           </Reveal>
           <div className="services-grid">
-            {services.map(([name, description], index) => (
+            {services.map(({ name, description, icon: Icon }, index) => (
               <Reveal className="service-card" key={name}>
                 <small>0{index + 1}</small>
+                <span className="service-icon"><Icon /></span>
                 <h3>{name}</h3>
                 <p>{description}</p>
                 <button onClick={() => enquiry(name)}>ENQUIRE NOW <ArrowRight size={15} /></button>
@@ -212,22 +185,13 @@ function App() {
           <p>Every Moment Deserves To Be Remembered.</p>
         </div>
         <nav aria-label="Footer navigation">
-          {['Home', 'About', 'Portfolio', 'Services', 'Contact'].map((label) => (
+          {['Home', 'About', 'Services', 'Contact'].map((label) => (
             <button key={label} onClick={() => scrollTo(`#${label.toLowerCase()}`)}>{label}</button>
           ))}
         </nav>
         <small>© {new Date().getFullYear()} SUSMANTH CAPTURES. All rights reserved.</small>
       </footer>
 
-      <a
-        className="floating-whatsapp"
-        href={whatsappUrl('Hello SUSMANTH CAPTURES, I would like to make an enquiry.')}
-        target="_blank"
-        rel="noreferrer"
-        aria-label="Contact SUSMANTH CAPTURES on WhatsApp"
-      >
-        <MessageCircle />
-      </a>
       <AnimatePresence>
         {selectedInstagram && (
           <motion.div className="instagram-lightbox" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} role="dialog" aria-modal="true" aria-label="Instagram photograph preview">

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Menu, X } from 'lucide-react'
 
-const links = ['Home', 'About', 'Portfolio', 'Services', 'Contact']
+const links = ['Home', 'About', 'Services', 'Contact']
 
 export function Navbar() {
   const [visible, setVisible] = useState(false)
@@ -18,8 +18,11 @@ export function Navbar() {
   }
   return (
     <header className={`navbar ${visible ? 'navbar-visible' : ''}`}>
-      <button className="nav-logo" onClick={() => go('home')} aria-label="Go to home">
-        <img src="/images/branding/logo.jpg" alt="SUSMANTH CAPTURES official logo" />
+      <button className="nav-brand" onClick={() => go('home')} aria-label="Go to home">
+        <span className="nav-logo">
+          <img src="/images/branding/logo.jpg" alt="SUSMANTH CAPTURES official logo" />
+        </span>
+        <span className="brand-name">SUSMANTH CAPTURES</span>
       </button>
       <nav className="desktop-nav" aria-label="Main navigation">
         {links.map((link) => <button key={link} onClick={() => go(link)}>{link}</button>)}
