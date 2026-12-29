@@ -149,7 +149,7 @@ function App() {
           </Reveal>
           <div className="instagram-grid">
             {instagramPosts.length > 0 ? instagramPosts.slice(0, 6).map((post, index) => (
-              <button className="instagram-photo" onClick={() => setSelectedInstagram(post)} key={post.src} aria-label={`Preview Instagram photograph ${index + 1}`}>
+              <button className={`instagram-photo instagram-photo-${index + 1}`} onClick={() => setSelectedInstagram(post)} key={post.src} aria-label={`Preview Instagram photograph ${index + 1}`}>
                 <img src={post.src} alt={post.alt} loading="lazy" />
                 <span><Camera /> VIEW PHOTOGRAPH</span>
               </button>
@@ -181,7 +181,10 @@ function App() {
 
       <footer>
         <div className="footer-logo-wrap">
-          <img src="/images/branding/logo.jpg" alt="SUSMANTH CAPTURES original logo" />
+          <div className="footer-brand">
+            <img src="/images/branding/logo.jpg" alt="SUSMANTH CAPTURES original logo" />
+            <span className="footer-brand-name">SUSMANTH CAPTURES</span>
+          </div>
           <p>Every Moment Deserves To Be Remembered.</p>
         </div>
         <nav aria-label="Footer navigation">
